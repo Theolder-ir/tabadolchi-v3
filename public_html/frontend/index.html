@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تبادل‌چی | بازار رفرال</title>
+<meta name="theme-color" content="#0A0A1F">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script>
+/* Theme + perf mode before first paint (no flash) */
+(function(){try{
+  var d=document.documentElement, t=localStorage.getItem('tbd_dark');
+  d.setAttribute('data-theme', t==='0' ? 'light' : 'dark');
+  var lowMem=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  if(lowMem) d.classList.add('lite');
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/fonts/vazirmatn.css">
+<link rel="stylesheet" href="css/style.css?v=4.0.0">
+</head>
+<body>
+
+<!-- ══════════════════════ AUTH — LOGIN ══════════════════════ -->
+<div id="page-login" class="page auth-page">
+  <div class="auth-scene" aria-hidden="true">
+    <div class="auth-orb auth-orb1"></div>
+    <div class="auth-orb auth-orb2"></div>
+    <div class="auth-orb auth-orb3"></div>
+    <div class="auth-grid"></div>
+  </div>
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5M14.5 9.5a5 5 0 010 7M9.5 14.5a5 5 0 010-7"/></svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-fa">تبادل‌چی</span>
+        <span class="logo-en">TABADOLCHI</span>
+      </div>
+    </div>
+    <div class="auth-hero">
+      <h1>رفرال بده، <span class="grad-text">درآمد بگیر</span></h1>
+      <p>بازار شفاف تبادل رفرال — سریع، امن و مطمئن</p>
+    </div>
+    <div class="auth-card glass">
+      <h2>ورود / ثبت‌نام</h2>
+      <p class="auth-card-sub">با شماره موبایل وارد شو؛ حساب نداری؟ خودکار ساخته می‌شه.</p>
+      <div class="field-group">
+        <label class="field-label" for="phoneInput">شماره موبایل</label>
+        <div class="phone-field">
+          <span class="phone-prefix">IR</span>
+          <span class="phone-divider"></span>
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel"
+            placeholder="۰۹۱۲۱۲۳۴۵۶۷"
+            oninput="this.value=faToEn(this.value).replace(/\D/g,'')"
+            onkeydown="if(event.key==='Enter')sendOtp()">
+        </div>
+      </div>
+      <button class="btn-primary" id="btnSendOtp" onclick="sendOtp()">
+        <span>دریافت کد تایید</span>
+        <svg class="dir-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <p class="auth-terms">با ورود، <b>قوانین و مقررات</b> تبادل‌چی را می‌پذیری</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ AUTH — OTP ══════════════════════ -->
+<div id="page-otp" class="page auth-page">
+  <div class="auth-scene" aria-hidden="true">
+    <div class="auth-orb auth-orb1"></div>
+    <div class="auth-orb auth-orb2"></div>
+    <div class="auth-orb auth-orb3"></div>
+    <div class="auth-grid"></div>
+  </div>
+  <div class="auth-wrap">
+    <button class="auth-back" onclick="backToLogin()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      تغییر شماره
+    </button>
+    <div class="auth-hero">
+      <h1>کد تایید</h1>
+      <p>کد ۶ رقمی ارسال‌شده به <b id="otpPhoneShow" class="ltr-num"></b> را وارد کن</p>
+    </div>
+    <div class="auth-card glass">
+      <div class="otp-boxes" id="otpBoxes" dir="ltr">
+        <input maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="رقم ۱" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+        <input maxlength="1" inputmode="numeric" aria-label="رقم ۲" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+        <input maxlength="1" inputmode="numeric" aria-label="رقم ۳" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+        <input maxlength="1" inputmode="numeric" aria-label="رقم ۴" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+        <input maxlength="1" inputmode="numeric" aria-label="رقم ۵" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+        <input maxlength="1" inputmode="numeric" aria-label="رقم ۶" oninput="otpInput(this)" onkeydown="otpKey(event,this)" onpaste="otpPaste(event)">
+      </div>
+      <div class="tfa-field" id="tfaLoginField" style="display:none">
+        <label class="field-label" for="tfaLoginPin">رمز امنیتی دومرحله‌ای</label>
+        <input class="inp ltr" id="tfaLoginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter')verifyOtp()">
+      </div>
+      <div class="otp-timer-row">
+        <svg class="otp-ring" viewBox="0 0 40 40" aria-hidden="true">
+          <circle class="otp-ring-bg" cx="20" cy="20" r="16"/>
+          <circle class="otp-ring-fg" id="otpRing" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="0"/>
+        </svg>
+        <span id="otpTimerTxt">ارسال مجدد تا <b id="otpSec">02:00</b></span>
+      </div>
+      <div class="otp-dev-hint" id="otpDevHint" style="display:none">
+        <span>🔑 حالت تست — کد ارسال شد</span>
+        <button class="chip-btn" onclick="autoFillOtp()">پر کن</button>
+      </div>
+      <button class="btn-primary" id="btnVerifyOtp" onclick="verifyOtp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>تایید و ورود</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ MAIN APP ══════════════════════ -->
+<div class="net-banner" id="netBanner" role="status">اتصال اینترنت قطع است — لطفاً شبکه را بررسی کنید</div>
+<div id="page-app" class="page">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="topbar-back" id="topBack" onclick="history.back()" aria-label="بازگشت">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="topbar-brand">
+        <div class="logo-icon sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5M14.5 9.5a5 5 0 010 7M9.5 14.5a5 5 0 010-7"/></svg>
+        </div>
+        <div class="topbar-title-wrap">
+          <span class="topbar-title" id="topbarTitle">خانه</span>
+          <span class="topbar-sub" id="topbarSub">تبادل‌چی</span>
+        </div>
+      </div>
+      <div class="topbar-end">
+        <button class="topbar-btn" id="bellBtn" onclick="goTab('notifs')" aria-label="اعلان‌ها">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-badge" id="bellBadge" style="display:none"></span>
+        </button>
+        <button class="topbar-avatar" id="topAvatar" onclick="goTab('profile')" aria-label="پروفایل">ک</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-content" id="appContent">
+
+    <!-- ─── HOME ─── -->
+    <section class="screen" id="screen-home">
+      <div class="wallet-hero">
+        <div class="wallet-hero-bg" aria-hidden="true"></div>
+        <div class="wallet-hero-top">
+          <span class="wallet-label">موجودی قابل برداشت</span>
+          <button class="eye-btn" onclick="toggleBalanceHidden()" aria-label="نمایش/پنهان کردن موجودی">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="wallet-amount money" id="walletAvail"><span class="skel skel-line" style="width:160px;height:34px"></span></div>
+        <div class="wallet-sub">
+          <div class="wallet-chip"><span class="dot dot-lock"></span>قفل‌شده <b class="money" id="walletLocked">۰</b></div>
+          <div class="wallet-chip"><span class="dot dot-pend"></span>در انتظار <b class="money" id="walletPending">۰</b></div>
+        </div>
+        <div class="wallet-actions">
+          <button class="wallet-action-btn" onclick="goTab('wallet');openCharge()">
+            <span class="wa-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            شارژ
+          </button>
+          <button class="wallet-action-btn" onclick="goTab('wallet');openWithdraw()">
+            <span class="wa-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7 7 7-7"/></svg></span>
+            برداشت
+          </button>
+          <button class="wallet-action-btn" onclick="goTab('wallet')">
+            <span class="wa-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span>
+            تاریخچه
+          </button>
+        </div>
+      </div>
+
+      <div class="home-stats">
+        <div class="home-stat">
+          <span class="home-stat-ico s-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></span>
+          <span class="home-stat-val" id="statToday">۰</span>
+          <span class="home-stat-lbl">درآمد امروز</span>
+        </div>
+        <div class="home-stat">
+          <span class="home-stat-ico s-violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+          <span class="home-stat-val" id="statActive">۰</span>
+          <span class="home-stat-lbl">تسک فعال</span>
+        </div>
+        <div class="home-stat">
+          <span class="home-stat-ico s-amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span>
+          <span class="home-stat-val" id="statRep">—</span>
+          <span class="home-stat-lbl">اعتبار</span>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <button class="quick-card earn" onclick="goTab('market')">
+          <div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="quick-label">کسب درآمد</div>
+        </button>
+        <button class="quick-card post" onclick="goTab('createad')">
+          <div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="quick-label">ثبت آگهی</div>
+        </button>
+        <button class="quick-card invite" onclick="openInvite()">
+          <div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="quick-label">دعوت دوستان</div>
+        </button>
+        <button class="quick-card act" onclick="goTab('activity')">
+          <div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
+          <div class="quick-label">فعالیت‌ها</div>
+        </button>
+      </div>
+
+      <div class="home-block" id="urgentBlock">
+        <div class="section-head">
+          <h3><span class="sh-ico s-red">🔥</span> نیازهای فوری</h3>
+          <button class="see-all" onclick="goTab('market');setMarketSub('urgent')">همه</button>
+        </div>
+        <div class="hscroll" id="urgentList"></div>
+      </div>
+
+      <div class="home-block" id="pinnedBlock">
+        <div class="section-head">
+          <h3><span class="sh-ico s-violet">📌</span> ویژه و سنجاق‌شده</h3>
+          <button class="see-all" onclick="goTab('market')">همه</button>
+        </div>
+        <div class="hscroll" id="pinnedList"></div>
+      </div>
+
+      <div class="section-head"><h3>دسته‌بندی‌ها</h3></div>
+      <div class="cat-chips" id="homeCats"></div>
+
+      <div class="section-head">
+        <h3>جدیدترین درخواست‌ها</h3>
+        <span class="count-badge" id="homeAdCount"></span>
+      </div>
+      <div id="homeAdList" class="list-stack"></div>
+    </section>
+
+    <!-- ─── MARKET ─── -->
+    <section class="screen" id="screen-market">
+      <div class="market-sticky">
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" enterkeyhint="search" placeholder="جستجوی تسک، ربات، اپ…" oninput="renderMarket()">
+        </div>
+        <div class="chip-scroll" id="catFilter"></div>
+      </div>
+      <div class="sub-filter-bar" id="marketSubFilter">
+        <button class="sub-filter-pill active" data-sub="all" onclick="setMarketSub('all')">همه</button>
+        <button class="sub-filter-pill" data-sub="cash" onclick="setMarketSub('cash')">💰 نقدی</button>
+        <button class="sub-filter-pill" data-sub="swap" onclick="setMarketSub('swap')">🔄 تبادل</button>
+        <button class="sub-filter-pill" data-sub="urgent" onclick="setMarketSub('urgent')">🔥 فوری</button>
+        <button class="sub-filter-pill" data-sub="saved" onclick="setMarketSub('saved')">🔖 نشان‌شده</button>
+      </div>
+      <div class="sort-row" id="sortRow"></div>
+      <div class="section-head">
+        <h3>تسک‌های موجود</h3>
+        <span class="count-badge" id="marketCount"></span>
+      </div>
+      <div id="marketList" class="list-stack"></div>
+    </section>
+
+    <!-- ─── CREATE AD ─── -->
+    <section class="screen" id="screen-createad">
+      <div class="wizard-steps" id="wizardSteps">
+        <div class="wizard-step active" id="ws1"><span class="ws-num">۱</span><span class="ws-lbl">مشخصات</span></div>
+        <div class="wizard-line"><i></i></div>
+        <div class="wizard-step" id="ws2"><span class="ws-num">۲</span><span class="ws-lbl">پاداش</span></div>
+        <div class="wizard-line"><i></i></div>
+        <div class="wizard-step" id="ws3"><span class="ws-num">۳</span><span class="ws-lbl">ثبت نهایی</span></div>
+      </div>
+      <div class="draft-banner" id="draftBanner" style="display:none">
+        <span>📝 پیش‌نویس ذخیره‌شده بازیابی شد</span>
+        <button class="link-danger" onclick="clearAdDraft()">حذف پیش‌نویس</button>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="adStep1" class="wiz-panel">
+        <div class="form-section"><h4>دسته‌بندی</h4>
+          <div class="cat-grid" id="catSelectGrid"></div>
+        </div>
+        <div class="form-section"><h4>عنوان درخواست</h4>
+          <input class="inp" id="adTitle" maxlength="200" placeholder="مثلاً: ثبت‌نام در ربات سیگنال تلگرام" oninput="calcBudget()">
+        </div>
+        <div class="form-section"><h4>لینک (رفرال / صفحه هدف)</h4>
+          <input class="inp ltr" id="adLink" type="url" inputmode="url" placeholder="https://t.me/..." oninput="calcBudget()">
+        </div>
+        <div class="form-section"><h4>تعداد نفرات موردنیاز</h4>
+          <input class="inp ltr" id="adNeed" inputmode="numeric" placeholder="100" oninput="fmtNumInput(this);calcBudget()">
+        </div>
+        <div class="form-section"><h4>روش تایید انجام تسک</h4>
+          <div class="seg" id="verifySegs">
+            <button class="seg-btn active" data-val="auto">خودکار</button>
+            <button class="seg-btn" data-val="screenshot">اسکرین‌شات</button>
+            <button class="seg-btn" data-val="code">کد تایید</button>
+            <button class="seg-btn" data-val="manual">دستی</button>
+          </div>
+          <div id="secretCodeWrap" class="reveal" style="display:none">
+            <input class="inp ltr" id="adSecretCode" maxlength="40" placeholder="کد مخفی که انجام‌دهنده باید وارد کند" oninput="calcBudget()">
+            <p class="hint">کاربر پس از انجام تسک این کد را می‌بیند (مثلاً در انتهای کانال) و وارد می‌کند؛ تایید خودکار انجام می‌شود.</p>
+          </div>
+        </div>
+        <div class="form-section"><h4>توضیحات</h4>
+          <textarea class="inp" id="adDesc" rows="3" placeholder="نحوه انجام، شرایط، مدارک موردنیاز…" oninput="calcBudget()"></textarea>
+        </div>
+        <button class="btn-primary" onclick="adGoStep(2)">
+          <span>مرحله بعد</span>
+          <svg class="dir-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="adStep2" class="wiz-panel" style="display:none">
+        <div class="form-section"><h4>روش پاداش</h4>
+          <div class="reward-cards" id="rewardTypeCards">
+            <button class="reward-card active" data-type="cash" onclick="setRewardType('cash')">
+              <div class="reward-card-icon">💰</div>
+              <div class="reward-card-name">نقدی</div>
+              <div class="reward-card-sub">پرداخت از کیف‌پول</div>
+            </button>
+            <button class="reward-card" data-type="swap" onclick="setRewardType('swap')">
+              <div class="reward-card-icon">🔄</div>
+              <div class="reward-card-name">تبادل</div>
+              <div class="reward-card-sub">رفرال در برابر رفرال</div>
+            </button>
+            <button class="reward-card" data-type="both" onclick="setRewardType('both')">
+              <div class="reward-card-icon">✨</div>
+              <div class="reward-card-name">هر دو</div>
+              <div class="reward-card-sub">نقدی + تبادل</div>
+            </button>
+          </div>
+        </div>
+        <div id="cashSection">
+          <div class="form-section"><h4>پاداش هر نفر (تومان)</h4>
+            <input class="inp ltr" id="rewardAmt" inputmode="numeric" placeholder="10,000" oninput="fmtNumInput(this);calcBudget()">
+          </div>
+          <div class="budget-preview" id="budgetPreview">
+            <span>بودجه کل که قفل می‌شود</span>
+            <b id="budgetTotal" class="money">۰ تومان</b>
+          </div>
+        </div>
+        <div id="swapSection" style="display:none">
+          <div class="form-section"><h4>لینک رفرال من</h4>
+            <input class="inp ltr" id="swapLink" type="url" inputmode="url" placeholder="https://t.me/mybot?start=...">
+          </div>
+          <div class="form-section"><h4>نوع تبادل</h4>
+            <div class="seg" id="swapTypeSegs">
+              <button class="seg-btn active" data-val="one">یک‌طرفه</button>
+              <button class="seg-btn" data-val="two">دوطرفه (متقابل)</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-outline" onclick="adGoStep(1)">قبلی</button>
+          <button class="btn-primary" onclick="adGoStep(3)">مرحله بعد</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="adStep3" class="wiz-panel" style="display:none">
+        <div class="form-section"><h4>ارتقای آگهی (اختیاری)</h4>
+          <div class="promote-list">
+            <button class="promote-item" id="proPin" onclick="togglePromote('pin')">
+              <div class="promote-ico pin-ico">📌</div>
+              <div class="promote-mid">
+                <div class="promote-name">سنجاق کردن آگهی</div>
+                <div class="promote-desc">نمایش در بالای لیست همه کاربران · ۲۴ ساعت</div>
+              </div>
+              <div class="promote-right">
+                <span class="promote-price" id="pricePin">—</span>
+                <div class="pro-check" id="ckPin"></div>
+              </div>
+            </button>
+            <button class="promote-item" id="proUrgent" onclick="togglePromote('urgent')">
+              <div class="promote-ico urgent-ico">🔥</div>
+              <div class="promote-mid">
+                <div class="promote-name">قرارگیری در لیست فوری</div>
+                <div class="promote-desc">اولویت بالا و برچسب «فوری»</div>
+              </div>
+              <div class="promote-right">
+                <span class="promote-price" id="priceUrgent">—</span>
+                <div class="pro-check" id="ckUrgent"></div>
+              </div>
+            </button>
+            <button class="promote-item" id="proPush" onclick="togglePromote('push')">
+              <div class="promote-ico push-ico">📣</div>
+              <div class="promote-mid">
+                <div class="promote-name">نوتیفیکیشن همگانی</div>
+                <div class="promote-desc">ارسال اعلان برای همه کاربران فعال</div>
+              </div>
+              <div class="promote-right">
+                <span class="promote-price" id="pricePush">—</span>
+                <div class="pro-check" id="ckPush"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="preview-card" id="adLivePreview">
+          <div class="preview-head">👁️ پیش‌نمایش آگهی</div>
+          <div class="preview-row"><span>عنوان</span><b id="prevTitle">—</b></div>
+          <div class="preview-row"><span>دسته و روش تایید</span><b id="prevCatVerify">—</b></div>
+          <div class="preview-row"><span>ظرفیت و پاداش</span><b id="prevCapReward">—</b></div>
+        </div>
+        <div class="cost-summary">
+          <div class="cost-row"><span>کارمزد ثبت آگهی</span><b id="sumFee" class="money">—</b></div>
+          <div class="cost-row"><span>بودجه قفل‌شده</span><b id="sumBudget" class="money">۰ ت</b></div>
+          <div class="cost-row"><span>هزینه ارتقاها</span><b id="sumPromote" class="money">۰ ت</b></div>
+          <div class="cost-row total"><span>مجموع پرداختی</span><b id="sumTotal" class="money">—</b></div>
+          <div class="cost-note" id="sumNote"></div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-outline" onclick="adGoStep(2)">قبلی</button>
+          <button class="btn-primary" id="btnSubmitAd" onclick="submitAd()">ثبت آگهی و قفل بودجه</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WALLET ─── -->
+    <section class="screen" id="screen-wallet">
+      <div class="wallet-hero big">
+        <div class="wallet-hero-bg" aria-hidden="true"></div>
+        <div class="wallet-hero-top">
+          <span class="wallet-label">موجودی قابل برداشت</span>
+          <button class="eye-btn" onclick="toggleBalanceHidden()" aria-label="نمایش/پنهان کردن موجودی">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="wallet-amount money" id="walletAvail2"><span class="skel skel-line" style="width:160px;height:34px"></span></div>
+        <div class="wallet-sub">
+          <div class="wallet-chip"><span class="dot dot-lock"></span>قفل‌شده <b class="money" id="walletLocked2">۰</b></div>
+          <div class="wallet-chip"><span class="dot dot-pend"></span>در انتظار <b class="money" id="walletPending2">۰</b></div>
+        </div>
+        <div class="wallet-actions two">
+          <button class="wallet-action-btn primary" onclick="openCharge()">
+            <span class="wa-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            شارژ کیف‌پول
+          </button>
+          <button class="wallet-action-btn" onclick="openWithdraw()">
+            <span class="wa-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7 7 7-7"/></svg></span>
+            برداشت وجه
+          </button>
+        </div>
+      </div>
+      <div id="withdrawBlock" style="display:none">
+        <div class="section-head"><h3>درخواست‌های برداشت</h3></div>
+        <div id="withdrawListMine" class="card-list"></div>
+      </div>
+      <div class="section-head"><h3>تاریخچه تراکنش‌ها</h3></div>
+      <div class="sub-filter-bar" id="txSubFilter">
+        <button class="sub-filter-pill active" data-tx="all" onclick="setTxFilter('all')">همه</button>
+        <button class="sub-filter-pill" data-tx="in" onclick="setTxFilter('in')">واریزی‌ها</button>
+        <button class="sub-filter-pill" data-tx="out" onclick="setTxFilter('out')">برداشت و هزینه</button>
+        <button class="sub-filter-pill" data-tx="lock" onclick="setTxFilter('lock')">قفل و آزادسازی</button>
+      </div>
+      <div id="txList" class="card-list"></div>
+    </section>
+
+    <!-- ─── NOTIFICATIONS ─── -->
+    <section class="screen" id="screen-notifs">
+      <div class="section-head first">
+        <h3>اعلان‌ها</h3>
+        <button class="see-all" onclick="markNotifsRead()">خواندن همه</button>
+      </div>
+      <div class="sub-filter-bar" id="notifSubFilter">
+        <button class="sub-filter-pill active" data-nf="all" onclick="setNotifFilter('all')">همه</button>
+        <button class="sub-filter-pill" data-nf="unread" onclick="setNotifFilter('unread')">خوانده‌نشده</button>
+        <button class="sub-filter-pill" data-nf="finance" onclick="setNotifFilter('finance')">💰 مالی</button>
+        <button class="sub-filter-pill" data-nf="task" onclick="setNotifFilter('task')">📋 تسک و آگهی</button>
+      </div>
+      <div id="notifList" class="card-list"></div>
+    </section>
+
+    <!-- ─── PROFILE ─── -->
+    <section class="screen" id="screen-profile">
+      <div class="profile-card">
+        <div class="profile-card-bg" aria-hidden="true"></div>
+        <div class="profile-card-body">
+          <div class="profile-ava-wrap">
+            <div class="profile-ava" id="profAva">ک</div>
+            <button class="ava-edit-btn" onclick="openAvatarEdit()" aria-label="تغییر تصویر">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name" id="profName">—</div>
+            <div class="profile-phone ltr-num" id="profPhone"></div>
+            <div class="profile-level">
+              <span class="level-pill" id="profLevel">Bronze</span>
+              <span class="vip-pill" id="profVip" style="display:none">👑 VIP</span>
+              <span class="rep-val" id="profRep">اعتبار: —</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="ps"><b id="psAds">۰</b><span>آگهی</span></div>
+          <div class="ps"><b id="psTasks">۰</b><span>تسک موفق</span></div>
+          <div class="ps"><b id="psEarned">—</b><span>کل درآمد</span></div>
+        </div>
+      </div>
+
+      <div class="vip-banner" id="vipBanner">
+        <div class="vip-icon">👑</div>
+        <div class="vip-text">
+          <div class="vip-title" id="vipTitle">ارتقا به VIP</div>
+          <div class="vip-sub" id="vipSub">کارمزد کمتر، اولویت بیشتر، پشتیبانی ویژه</div>
+        </div>
+        <button class="btn-gold sm" onclick="openVip()" id="vipBtn">ارتقا</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">کد دعوت</div>
+        <div class="invite-box">
+          <div>
+            <div class="invite-label">کد اختصاصی شما</div>
+            <div class="invite-code" id="inviteCode">—</div>
+          </div>
+          <button class="btn-outline sm" onclick="copyInvite()">کپی کد</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">ویرایش پروفایل</div>
+        <div class="settings-box">
+          <div class="field-row"><label for="editName">نام و نام‌خانوادگی</label>
+            <input class="inp" id="editName" maxlength="80" placeholder="نام خود را وارد کنید"></div>
+          <div class="field-row"><label for="editBio">بیوگرافی</label>
+            <input class="inp" id="editBio" maxlength="200" placeholder="یک جمله درباره خودت بنویس…"></div>
+          <div class="field-row"><label for="editSheba">شماره شبا</label>
+            <input class="inp ltr" id="editSheba" maxlength="26" placeholder="IR…" oninput="this.value=faToEn(this.value).toUpperCase().replace(/\s/g,'')"></div>
+          <div class="field-row"><label for="editBankName">نام بانک</label>
+            <input class="inp" id="editBankName" maxlength="60" placeholder="مثلاً: ملی، ملت، صادرات…"></div>
+          <button class="btn-primary sm" onclick="saveProfile()">ذخیره تغییرات</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">🏆 دستاوردها</div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">تنظیمات</div>
+        <div class="settings-list">
+          <button class="setting-item" onclick="goTab('activity')">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><span>فعالیت‌های من</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="setting-item" onclick="goTab('support')">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 115.83 1c0 2-3 2-3 4M12 17h.01"/></svg></span><span>پشتیبانی و تیکت</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="setting-item" role="button" tabindex="0" onclick="toggle2fa()">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span><span>احراز هویت دومرحله‌ای</span></span>
+            <span class="toggle" id="tfaToggle"></span>
+          </div>
+          <div class="setting-item" role="button" tabindex="0" onclick="toggleTheme()">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></span><span>حالت تیره</span></span>
+            <span class="toggle" id="themeToggle"></span>
+          </div>
+          <button class="setting-item" onclick="openSessionsSheet()">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>نشست‌های فعال و امنیت حساب</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="setting-item" onclick="openReferralsSheet()">
+            <span class="setting-item-start"><span class="setting-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span><span>گزارش زیرمجموعه‌ها و دعوت</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="setting-item" id="adminRow" onclick="goTab('admin-dash')" style="display:none">
+            <span class="setting-item-start"><span class="setting-ico admin-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span><span>پنل مدیریت درون‌برنامه‌ای</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <a class="setting-item" id="adminFullLinkRow" href="/admin" style="display:none">
+            <span class="setting-item-start"><span class="setting-ico admin-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg></span><span>پنل مدیریت جامع (دسکتاپ)</span></span>
+            <svg class="chevron-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <button class="logout-btn" onclick="confirmLogout()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        خروج از حساب
+      </button>
+      <div class="app-version">تبادل‌چی · نسخه ۴</div>
+    </section>
+
+    <!-- ─── ACTIVITY ─── -->
+    <section class="screen" id="screen-activity">
+      <div class="tab-bar" id="actTabBar">
+        <span class="tab-ind" aria-hidden="true"></span>
+        <button class="tab-btn active" id="actTabAds" onclick="setActTab('ads')">آگهی‌های من</button>
+        <button class="tab-btn" id="actTabTasks" onclick="setActTab('tasks')">تسک‌های من</button>
+        <button class="tab-btn" id="actTabReview" onclick="setActTab('review')">انتظار تایید</button>
+      </div>
+      <div id="actAds" class="card-list"></div>
+      <div id="actTasks" class="card-list" style="display:none"></div>
+      <div id="actReview" class="card-list" style="display:none"></div>
+    </section>
+
+    <!-- ─── SUPPORT ─── -->
+    <section class="screen" id="screen-support">
+      <div class="section-head first"><h3>تیکت جدید</h3></div>
+      <div class="settings-box">
+        <div class="field-row"><label for="ticketSubject">موضوع</label><input class="inp" id="ticketSubject" maxlength="200" placeholder="مثلاً: مشکل در برداشت وجه"></div>
+        <div class="field-row"><label for="ticketBody">پیام</label><textarea class="inp" id="ticketBody" rows="3" maxlength="2000" placeholder="مشکل خود را توضیح دهید…"></textarea></div>
+        <button class="btn-primary sm" onclick="submitTicket()">ارسال تیکت</button>
+      </div>
+      <div class="section-head"><h3>تیکت‌های قبلی</h3></div>
+      <div id="ticketList" class="card-list"></div>
+    </section>
+
+    <!-- ─── ADMIN ─── -->
+    <section class="screen" id="screen-admin-dash">
+      <div class="admin-stat-grid">
+        <div class="admin-stat blue"><div class="admin-stat-val" id="dasUsers">—</div><div class="admin-stat-lbl">کاربران</div></div>
+        <div class="admin-stat orange"><div class="admin-stat-val" id="dasPending">—</div><div class="admin-stat-lbl">آگهی در انتظار</div></div>
+        <div class="admin-stat red"><div class="admin-stat-val" id="dasDisputes">—</div><div class="admin-stat-lbl">اختلاف باز</div></div>
+        <div class="admin-stat green"><div class="admin-stat-val" id="dasWithdraw">—</div><div class="admin-stat-lbl">برداشت در انتظار</div></div>
+      </div>
+      <div class="section-head"><h3>آگهی‌های در انتظار</h3><button class="see-all" onclick="goAdminTab('ads')">همه</button></div>
+      <div id="dasPendingList" class="card-list"></div>
+      <button class="btn-outline wide" onclick="goTab('profile')">خروج از پنل مدیریت</button>
+    </section>
+    <section class="screen" id="screen-admin-ads">
+      <div class="section-head first"><h3>بررسی آگهی‌ها</h3><span class="count-badge" id="pendingBadge"></span></div>
+      <div id="pendingList" class="card-list"></div>
+    </section>
+    <section class="screen" id="screen-admin-users">
+      <div class="section-head first"><h3>کاربران</h3><span class="count-badge" id="usersBadge"></span></div>
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="usersSearch" type="search" placeholder="جستجو با شماره یا نام…" oninput="renderAdminUsers()">
+      </div>
+      <div id="usersList" class="card-list"></div>
+    </section>
+    <section class="screen" id="screen-admin-finance">
+      <div class="tab-bar" id="finTabBar">
+        <span class="tab-ind" aria-hidden="true"></span>
+        <button class="tab-btn active" id="finTabW" onclick="setFinTab('w')">درخواست برداشت</button>
+        <button class="tab-btn" id="finTabD" onclick="setFinTab('d')">اختلافات</button>
+      </div>
+      <div id="withdrawList" class="card-list"></div>
+      <div id="disputeList" class="card-list" style="display:none"></div>
+    </section>
+    <section class="screen" id="screen-admin-tickets">
+      <div class="section-head first"><h3>تیکت‌های پشتیبانی</h3></div>
+      <div id="adminTicketList" class="card-list"></div>
+    </section>
+    <section class="screen" id="screen-admin-settings">
+      <div class="section-head first"><h3>تنظیمات پلتفرم</h3></div>
+      <div class="settings-box">
+        <div class="field-row"><label for="cfgFee">کارمزد ثبت آگهی (تومان)</label><input class="inp ltr" inputmode="numeric" id="cfgFee"></div>
+        <div class="field-row"><label for="cfgPin">قیمت سنجاق آگهی (تومان)</label><input class="inp ltr" inputmode="numeric" id="cfgPin"></div>
+        <div class="field-row"><label for="cfgUrgent">قیمت فوری (تومان)</label><input class="inp ltr" inputmode="numeric" id="cfgUrgent"></div>
+        <div class="field-row"><label for="cfgPush">قیمت نوتیف همگانی (تومان)</label><input class="inp ltr" inputmode="numeric" id="cfgPush"></div>
+        <div class="field-row"><label for="cfgMinW">حداقل برداشت (تومان)</label><input class="inp ltr" inputmode="numeric" id="cfgMinW"></div>
+        <button class="btn-primary sm" onclick="saveAdminSettings()">ذخیره تنظیمات</button>
+      </div>
+      <button class="btn-outline wide" onclick="openMassNotif()">📣 ارسال نوتیفیکیشن همگانی</button>
+      <button class="btn-ghost wide" onclick="goAdminTab('dash')">بازگشت به داشبورد</button>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="ناوبری اصلی"></nav>
+
+  <!-- Admin Nav -->
+  <nav class="bottom-nav admin-nav hidden" id="adminNav" aria-label="ناوبری مدیریت">
+    <span class="nav-indicator" aria-hidden="true"></span>
+    <button class="nav-btn" id="nav-admin-dash" data-tab="admin-dash" onclick="goAdminTab('dash')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>داشبورد</span>
+    </button>
+    <button class="nav-btn" id="nav-admin-ads" data-tab="admin-ads" onclick="goAdminTab('ads')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+      <span>آگهی‌ها</span>
+    </button>
+    <button class="nav-btn" id="nav-admin-users" data-tab="admin-users" onclick="goAdminTab('users')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>کاربران</span>
+    </button>
+    <button class="nav-btn" id="nav-admin-finance" data-tab="admin-finance" onclick="goAdminTab('finance')">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      <span>مالی</span>
+    </button>
+    <button class="nav-btn" id="nav-admin-tickets" data-tab="admin-tickets" onclick="goAdminTab('tickets')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>تیکت‌ها</span>
+    </button>
+    <button class="nav-btn" id="nav-admin-settings" data-tab="admin-settings" onclick="goAdminTab('settings')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      <span>تنظیمات</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Overlay / Bottom sheet -->
+<div class="overlay" id="overlay" onclick="closeSheetOutside(event)" aria-hidden="true">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="js/api.js?v=4.0.0"></script>
+<script src="js/app.js?v=4.0.0"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: '/frontend/' }).then(function (reg) {
+      reg.update().catch(function(){});
+    }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+core/config.local.php
+
+# User uploads (keep folder protection only)
+uploads/*
+!uploads/.htaccess
+
+# Logs, backups, dumps
+error_log
+error.txt
+*.log
+*.zip
+*.sql.gz
+*.bak
+databases/
+
+.DS_Store
+node_modules/

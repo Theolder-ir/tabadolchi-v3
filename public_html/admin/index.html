@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت تبادل‌چی</title>
+  <link rel="icon" href="/favicon.png">
+  <script>
+    (function () { try { var t = localStorage.getItem('tbd_admin_theme'); if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      if (localStorage.getItem('tbd_admin_side') === 'c') document.documentElement.classList.add('pre-collapsed'); } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="/assets/fonts/vazirmatn.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar" aria-label="منوی مدیریت">
+    <div class="side-head">
+      <div class="logo">ت</div>
+      <div class="brand-wrap">
+        <div class="brand-t">تبادل‌چی</div>
+        <div class="brand-s">پنل مدیریت</div>
+      </div>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="me-card" id="meCard"></div>
+      <button class="nav-item" id="btnLogout" type="button" title="خروج"><span data-ic="logout"></span><span class="lbl foot-lbl">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btnMenu" type="button" aria-label="منو"><span data-ic="menu"></span></button>
+      <button class="icon-btn only-desk" id="btnCollapse" type="button" aria-label="جمع کردن منو" title="جمع/باز کردن منو"><span data-ic="sidebar"></span></button>
+      <div style="min-width:0">
+        <div class="top-title" id="secTitle">پنل مدیریت</div>
+        <div class="top-sub only-desk" id="secSub"></div>
+      </div>
+      <label class="top-search" id="topSearch" title="جستجو و پرش سریع (Ctrl+K)">
+        <span data-ic="search" data-sm="1"></span>
+        <input id="topSearchInp" type="text" placeholder="جستجوی بخش یا کاربر…" autocomplete="off">
+        <span class="kbd">Ctrl K</span>
+      </label>
+      <button class="icon-btn" id="btnRefresh" type="button" aria-label="بروزرسانی" title="بروزرسانی"><span data-ic="refresh"></span></button>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="تغییر تم" title="تم روشن / تیره"><span data-ic="moon"></span></button>
+    </header>
+    <main class="content" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="modal-wrap" id="modalWrap"></div>
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette-box" role="dialog" aria-label="پرش سریع">
+    <div class="palette-in"><span data-ic="search"></span><input id="palInp" placeholder="نام بخش، عملیات یا جستجوی کاربر…" autocomplete="off"><span class="kbd">Esc</span></div>
+    <div class="palette-list" id="palList"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="../frontend/js/api.js"></script>
+<script src="js/admin-ui.js"></script>
+<script src="js/admin-api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

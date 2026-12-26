@@ -1,0 +1,43 @@
+{
+  "name": "تبادل‌چی | پلتفرم تسک‌های تبلیغاتی و تبادل رفرال",
+  "short_name": "تبادل‌چی",
+  "description": "پلتفرم هوشمند کسب درآمد از تسک‌های تبلیغاتی، تبادل رفرال و خدمات رشد دیجیتال",
+  "start_url": "/frontend/",
+  "scope": "/frontend/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07071A",
+  "theme_color": "#0A0A1F",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "بازار تسک‌ها",
+      "url": "/frontend/?tab=market",
+      "description": "مشاهده و انجام تسک‌های فعال"
+    },
+    {
+      "name": "کیف‌پول",
+      "url": "/frontend/?tab=wallet",
+      "description": "مدیریت موجودی و برداشت وجه"
+    },
+    {
+      "name": "ثبت آگهی",
+      "url": "/frontend/?tab=createad",
+      "description": "ایجاد کمپین تبلیغاتی جدید"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ]
+}

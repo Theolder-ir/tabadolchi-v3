@@ -1,0 +1,65 @@
+# تبادل‌چی v3 — Apache rules
+Options -Indexes
+DirectoryIndex index.php index.html
+RewriteEngine On
+
+# ── HTTPS + بدون www ─────────────────────────────────────────
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# ── محافظت از فایل‌ها و پوشه‌های حساس ─────────────────────────
+<FilesMatch "(^\.|\.(env|sql|md|lock|log|zip|rar|tar|gz|bak|old|sh|ini|yml|yaml)$|^(error_log|error\.txt|package\.json|composer\.(json|lock)|api_debug\.php|m\.php)$)">
+    Require all denied
+</FilesMatch>
+RewriteRule ^(core|database|config|controllers|middleware|models|vendor|node_modules)(/|$) - [F,L]
+RewriteRule ^uploads/.*\.(php|phtml|phar|pl|py|cgi|sh|html?|svg)$ - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# ── هدرهای امنیتی ─────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    <FilesMatch "\.(woff2|png|jpg|jpeg|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    <FilesMatch "(\.html|sw\.js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# ── فشرده‌سازی ───────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+# ── مسیرها ───────────────────────────────────────────────────
+# صفحه اصلی → لندینگ (از طریق index.php)
+RewriteRule ^$ index.php [L]
+RewriteRule ^landing/?$ index.php [L]
+RewriteRule ^app/?$ /frontend/ [R=302,L]
+
+# پنل مدیریت مستقل
+RewriteRule ^admin/?$ admin/index.html [L]
+
+# API → index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/ index.php [QSA,L]
+
+# Authorization header برای PHP-FPM / CGI
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+ErrorDocument 404 /index.php
